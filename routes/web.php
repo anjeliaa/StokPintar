@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MovementController;
+use App\Http\Controllers\ProductController;
 use App\Http\Middleware\EnsureRole;
-use App\Models\Product;
-use App\Models\StockMovement;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -12,13 +12,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn () => view('dashboard', [
-        'products' => Product::orderBy('name')->get(),
-    ]))->name('dashboard');
-
-    Route::get('/laporan', fn () => view('laporan', [
-        'movements' => StockMovement::with('product', 'user')->latest()->limit(50)->get(),
-    ]))->middleware(EnsureRole::class.':pemilik')->name('laporan');
-
+    Route::get('/', [ProductController::class, 'index'])->name('dashboard');
+    Route::resource('movements', MovementController::class)->only('create', 'store');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::middleware(EnsureRole::class.':pemilik')->group(function () {
+        Route::get('/laporan', [MovementController::class, 'index'])->name('laporan');
+        Route::resource('movements', MovementController::class)->only('edit', 'update', 'destroy');
+        Route::resource('products', ProductController::class)->except('index', 'show');
+    });
 });

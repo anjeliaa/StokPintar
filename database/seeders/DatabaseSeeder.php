@@ -15,10 +15,13 @@ class DatabaseSeeder extends Seeder
         $password = env('SEED_PASSWORD') ?: throw new \RuntimeException('Isi SEED_PASSWORD di file .env');
 
         $users = [];
-        foreach (['pemilik', 'karyawan'] as $role) {
+        $accounts = ['anjelia' => 'pemilik', 'nurul' => 'karyawan', 'aggra' => 'karyawan'];
+
+        foreach ($accounts as $name => $role) {
             $users[$role] = User::forceCreate([
-                'name' => ucfirst($role),
-                'email' => "$role@warung.test",
+                'name' => ucfirst($name),
+                'username' => "$name.$role",
+                'email' => "$name@warung.test",
                 'password' => bcrypt($password),
                 'role' => $role,
             ]);
