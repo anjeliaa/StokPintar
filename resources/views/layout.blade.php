@@ -3,43 +3,105 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StokPintar</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: system-ui, sans-serif; margin: 0; background: #f3f6f4; color: #17261f; }
-        header { background: #12664f; color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-        header a { color: #fff; }
-        main { max-width: 860px; margin: 0 auto; padding: 16px; }
-        .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px #0001; overflow-x: auto; }
-        .stats { display: flex; gap: 12px; }
-        .stats .card { flex: 1; }
-        .stats b { display: block; font-size: 28px; }
-        table { width: 100%; border-collapse: collapse; }
-        td, th { padding: 10px 8px; border-bottom: 1px solid #e5ebe8; text-align: left; }
-        input, select { width: 100%; padding: 10px; margin: 4px 0 12px; border: 1px solid #c5d1cb; border-radius: 8px; }
-        button, .btn { display: inline-block; background: #12664f; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; text-decoration: none; cursor: pointer; }
-        .red { background: #b3261e; }
-        .tag { padding: 3px 8px; border-radius: 99px; font-size: 13px; background: #dcf3e6; }
-        .tag.low { background: #fde2e2; color: #8c1d18; }
-        .error { color: #b3261e; }
-    </style>
+    <title>@yield('title', 'StokPintar') · StokPintar</title>
+    <meta name="theme-color" content="#0b3b2a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/stokpintar.css') }}">
 </head>
 <body>
-    <header>
-        <strong>StokPintar</strong>
-        @auth
-            <a href="{{ route('dashboard') }}">Stok</a>
-            <a href="{{ route('movements.create') }}">Catat</a>
-            @if (auth()->user()->role === 'pemilik')
-                <a href="{{ route('laporan') }}">Riwayat</a>
+    @include('partials.icons')
+
+    @auth
+        @php
+            $user = auth()->user();
+            $owner = $user->role === 'pemilik';
+        @endphp
+        <div class="app">
+            <aside class="side">
+                <a class="brand" href="{{ route('dashboard') }}">
+                    @include('partials.logo')
+                    <span><b>StokPintar</b><small>Stok aman, warung lancar</small></span>
+                </a>
+
+                <nav class="nav">
+                    <div class="nav-label">Menu</div>
+                    <a href="{{ route('dashboard') }}" @class(['on' => request()->routeIs('dashboard')])>
+                        <svg class="i"><use href="#i-box"/></svg> Stok Barang
+                    </a>
+                    <a href="{{ route('movements.create') }}" @class(['on' => request()->routeIs('movements.create')])>
+                        <svg class="i"><use href="#i-plus"/></svg> Catat Barang
+                    </a>
+                    @if ($owner)
+                        <a href="{{ route('laporan') }}" @class(['on' => request()->routeIs('laporan', 'movements.edit')])>
+                            <svg class="i"><use href="#i-history"/></svg> Riwayat
+                        </a>
+                        <a href="{{ route('products.create') }}" @class(['on' => request()->routeIs('products.*')])>
+                            <svg class="i"><use href="#i-cart"/></svg> Tambah Barang
+                        </a>
+                    @endif
+                </nav>
+
+                <div class="side-foot">
+                    <div class="me">
+                        <span class="avatar">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                        <span><b>{{ $user->name }}</b><small>{{ $user->role }}</small></span>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="logout"><svg class="i"><use href="#i-logout"/></svg> Keluar</button>
+                    </form>
+                </div>
+            </aside>
+
+            <div class="content">
+                <header class="top">
+                    <div>
+                        <p class="hello">Halo, {{ $user->name }}</p>
+                        <h1>@yield('title', 'StokPintar')</h1>
+                    </div>
+                    <a class="brand top-brand" href="{{ route('dashboard') }}">@include('partials.logo')</a>
+                </header>
+
+                <main>
+                    @if (session('ok'))
+                        <div class="flash"><svg class="i"><use href="#i-check"/></svg> {{ session('ok') }}</div>
+                    @endif
+                    @if ($errors->any())
+                        <div class="flash error"><svg class="i"><use href="#i-alert"/></svg> {{ $errors->first() }}</div>
+                    @endif
+
+                    @yield('content')
+                </main>
+            </div>
+        </div>
+
+        {{-- Navigasi bawah untuk layar HP --}}
+        <nav class="tabbar">
+            <a href="{{ route('dashboard') }}" @class(['on' => request()->routeIs('dashboard')])>
+                <svg class="i"><use href="#i-box"/></svg> Stok
+            </a>
+            @if ($owner)
+                <a href="{{ route('laporan') }}" @class(['on' => request()->routeIs('laporan', 'movements.edit')])>
+                    <svg class="i"><use href="#i-history"/></svg> Riwayat
+                </a>
             @endif
-            <form method="POST" action="{{ route('logout') }}">@csrf <button>Keluar ({{ auth()->user()->name }})</button></form>
-        @endauth
-    </header>
-    <main>
-        @if (session('ok')) <div class="card">{{ session('ok') }}</div> @endif
-        @if ($errors->any()) <div class="card error">{{ $errors->first() }}</div> @endif
+            <a class="plus" href="{{ route('movements.create') }}">
+                <span class="c"><svg class="i"><use href="#i-plus"/></svg></span> Catat
+            </a>
+            @if ($owner)
+                <a href="{{ route('products.create') }}" @class(['on' => request()->routeIs('products.*')])>
+                    <svg class="i"><use href="#i-cart"/></svg> Barang
+                </a>
+            @endif
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="out"><svg class="i"><use href="#i-logout"/></svg> Keluar</button>
+            </form>
+        </nav>
+    @else
         @yield('content')
-    </main>
+    @endauth
 </body>
 </html>

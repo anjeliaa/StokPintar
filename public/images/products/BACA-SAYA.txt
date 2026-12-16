@@ -1,0 +1,1 @@
+Taruh foto barang di sini, nama file = nama barang huruf kecil, spasi jadi strip. Contoh: beras-1-kg.png
