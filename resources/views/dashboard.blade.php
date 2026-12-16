@@ -89,7 +89,7 @@
                 @php
                     $pct = min(100, (int) round($p->stock / max($p->min_stock * 2, 1) * 100));
                 @endphp
-                <article @class(['pcard', 'low' => $p->low]) data-name="{{ mb_strtolower($p->name) }}" data-low="{{ $p->low ? 1 : 0 }}">
+                <article @class(['pcard', 'low' => $p->low && ! $p->soon]) @style(['border-color: #f0c95c' => $p->soon]) data-name="{{ mb_strtolower($p->name) }}" data-low="{{ $p->low ? 1 : 0 }}">
                     <div class="p-top">
                         <span class="p-ico">@include('partials.product-icon', ['name' => $p->name])</span>
                         <div>
@@ -101,9 +101,9 @@
                     <div>
                         <div class="p-stock">
                             <b>{{ $p->stock }}</b>
-                            <span @class(['chip', 'low' => $p->low])>{{ $p->low ? 'Perlu belanja' : 'Aman' }}</span>
+                            <span @class(['chip', 'low' => $p->low && ! $p->soon]) @style(['background: #fdf0c8; color: #7a5200' => $p->soon])>{{ $p->soon ? 'Segera habis' : ($p->low ? 'Perlu belanja' : 'Aman') }}</span>
                         </div>
-                        <div class="bar" role="img" aria-label="Stok {{ $p->stock }} dari minimum {{ $p->min_stock }}"><i style="width: {{ $pct }}%"></i></div>
+                        <div class="bar" role="img" aria-label="Stok {{ $p->stock }} dari minimum {{ $p->min_stock }}"><i style="width: {{ $pct }}%;{{ $p->soon ? ' background: #e0a100;' : '' }}"></i></div>
                         <div class="p-min">Stok minimum {{ $p->min_stock }}</div>
                     </div>
 

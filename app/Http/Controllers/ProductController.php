@@ -20,8 +20,10 @@ class ProductController extends Controller
             $avg = ($p->keluar ?? 0) / 7;
             $p->days_left = $avg > 0 ? (int) floor($p->stock / $avg) : null;
             $p->low = $p->stock <= $p->min_stock || ($p->days_left !== null && $p->days_left <= 3);
+            // Segera habis: stok masih di atas minimum, tetapi habis dalam 3 hari atau kurang
+            $p->soon = $p->low && $p->stock > $p->min_stock;
             // Target: stok minimum + kebutuhan 7 hari ke depan
-            $p->buy = $p->low ? max(0, $p->min_stock + (int) ceil($avg * 7) - $p->stock) : 0;
+            $p->buy = $p->low ? max(1, $p->min_stock + (int) ceil($avg * 7) - $p->stock) : 0;
         }
 
         $shopping = $products->where('buy', '>', 0);
