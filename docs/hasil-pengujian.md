@@ -26,8 +26,6 @@
 | Tentukan barang yang dibeli | Lama | Gula, telur, kopi sachet, mi | 71,83 | 4 barang, dinilai benar |
 | Tentukan barang yang dibeli | Aplikasi | Gula 13, kopi 32, telur 77 | 14 | 81% lebih cepat, mi tidak muncul karena stoknya belum disamakan |
 
-Catatan: stok mi instan baru disamakan pukul 12.00 WIB (riwayat: keluar 31), setelah hasil uji dicatat. Sesudahnya daftar aplikasi memuat mi (beli 70 saat minimum mi 31; beli 49 setelah minimum dikembalikan ke 10).
-
 Komentar cara lama: setiap mau belanja harus dicek satu per satu.
 Komentar aplikasi: bingung mencari stok yang tersedia karena hanya angka, sedangkan stok minimum ada tulisannya.
 
