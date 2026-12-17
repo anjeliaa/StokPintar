@@ -1078,3 +1078,86 @@ td .em { margin-right: 8px; }
 .p-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .shop-list .em:has(.p-img) { overflow: hidden; padding: 0; background: var(--white); border: 1px solid var(--line-strong); }
 .shop-list .em .p-img { border-radius: 12px; }
+
+/* Menu yang tidak aktif dan tidak disorot: tanpa latar */
+.side .nav a:not(.on):not(:hover) {
+    background: transparent !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+/* Latar bersih supaya kartu menonjol */
+body { background: #eef7f0 !important; }
+
+.pcard {
+    background: #fff !important;
+    border: 1px solid #d5eadc !important;
+    border-top: 5px solid #16a34a !important;
+    box-shadow: 0 8px 20px rgba(15, 90, 50, .10);
+    transition: transform .2s, box-shadow .2s;
+}
+.pcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 90, 50, .18);
+}
+.pcard.low {
+    background: #fff5f5 !important;
+    border-color: #fecaca !important;
+    border-top-color: #ef4444 !important;
+}
+.pcard .p-ico { background: #e8f7ee !important; }
+.pcard.low .p-ico { background: #ffe4e4 !important; }
+.bar i { background: linear-gradient(90deg, #22c55e, #15803d); }
+.pcard.low .bar i { background: linear-gradient(90deg, #fb7185, #dc2626); }
+
+/* Notifikasi: kotak melayang di pojok kanan atas, hilang sendiri */
+.flash {
+    position: fixed; top: 20px; right: 20px; left: auto; z-index: 100;
+    width: min(380px, calc(100vw - 32px)); margin: 0;
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px; border-radius: 16px;
+    font-size: 15px; font-weight: 700;
+    background: #0f7a4f; color: #fff;
+    border-left: 8px solid #f6c21a;
+    box-shadow: 0 16px 40px rgba(11, 59, 42, .35);
+    animation: flash-in .35s ease-out, flash-out .4s ease-in 5s forwards;
+}
+.flash svg { width: 26px; height: 26px; stroke-width: 2.2; }
+.flash.error { background: #c21a2b; border-left-color: #ffd3d7; box-shadow: 0 16px 40px rgba(194, 26, 43, .35); animation-delay: 0s, 8s; }
+@keyframes flash-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes flash-out { to { opacity: 0; transform: translateX(40px); visibility: hidden; } }
+
+/* Halaman login: tulisan lebih jelas + tombol lihat password */
+.login-form .sub { color: #ecf8f1; font-size: 16px; }
+.login-form label { color: #fff; font-size: 15px; font-weight: 700; }
+.login-form input { background: #fff; color: #14261d; border-color: #fff; font-size: 16px; }
+.login-form input::placeholder { color: #6b7f74; }
+.login-art p.sub { color: #2f4439; font-size: 16px; font-weight: 500; }
+.login-art .stage img { max-height: min(380px, 38vh); }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 52px; }
+.pw-toggle {
+    position: absolute; right: 6px; bottom: 5px; width: 40px; height: 40px;
+    display: grid; place-items: center; border: 0; border-radius: 10px;
+    background: transparent; color: #3c5247; cursor: pointer;
+}
+.pw-toggle:hover { background: #e8f1ec; }
+.pw-toggle svg { width: 22px; height: 22px; }
+.pw-toggle .eye-off { display: none; }
+.pw-toggle.on .eye-on { display: none; }
+.pw-toggle.on .eye-off { display: block; }
+
+/* Pesan galat login: merah pekat, teks putih */
+.login-form .login-err {
+    display: flex; align-items: center; gap: 10px;
+    background: #c21a2b; color: #fff;
+    border: 0; border-left: 8px solid #ffd3d7; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px;
+    font-size: 15px; font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+}
+.login-form .login-err::before {
+    content: '!'; flex: none; width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; background: #fff; color: #c21a2b; font-weight: 800;
+}

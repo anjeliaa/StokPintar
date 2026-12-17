@@ -16,7 +16,7 @@
             <tbody>
                 @forelse ($movements as $m)
                     <tr>
-                        <td>{{ $m->created_at->format('d/m/Y') }}</td>
+                        <td>{{ $m->created_at->format('d/m/Y H:i') }}</td>
                         <td>{{ $m->product->name }}</td>
                         <td><span @class(['chip', 'in' => $m->type === 'masuk', 'out' => $m->type !== 'masuk'])>{{ $m->type }}</span></td>
                         <td class="num">{{ $m->type === 'masuk' ? '+' : '−' }}{{ $m->quantity }}</td>

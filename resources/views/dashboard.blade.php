@@ -99,6 +99,7 @@
                     </div>
 
                     <div>
+                        <div class="p-min">Stok tersedia</div>
                         <div class="p-stock">
                             <b>{{ $p->stock }}</b>
                             <span @class(['chip', 'low' => $p->low && ! $p->soon]) @style(['background: #fdf0c8; color: #7a5200' => $p->soon])>{{ $p->soon ? 'Segera habis' : ($p->low ? 'Perlu belanja' : 'Aman') }}</span>

@@ -34,7 +34,16 @@ class MovementController extends Controller
             StockMovement::create($data + ['user_id' => $request->user()->id]);
         });
 
-        return redirect()->route('dashboard')->with('ok', 'Stok dicatat.');
+        $p = \App\Models\Product::find($data['product_id']);
+$jumlah = $data['quantity'];
+$pesan = $data['type'] === 'masuk'
+    ? "Barang masuk: {$p->name} +{$jumlah}. Stok sekarang {$p->stock}."
+    : "Barang keluar: {$p->name} −{$jumlah}. Sisa stok {$p->stock}.";
+if ($data['type'] === 'keluar' && $p->stock <= $p->min_stock) {
+    $pesan .= ' Stok sudah di batas minimum, perlu belanja.';
+}
+
+return redirect()->route('dashboard')->with('ok', $pesan);
     }
 
     public function edit(StockMovement $movement)
