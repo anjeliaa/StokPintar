@@ -141,7 +141,6 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
     }
 }
 
-/* Lapisan troli belanjaan bergerak pelan di latar belakang */
 .bg-troli-layer {
     position: fixed;
     inset: 0;
